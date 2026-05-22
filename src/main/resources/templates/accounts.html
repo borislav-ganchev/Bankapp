@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bank Accounts</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+
+        h1 { color: #333; }
+
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            background: white;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="fragments :: navbar"></div>
+
+<h1>Bank Accounts</h1>
+
+<a href="/accounts/new">Create New Account</a>
+
+<br><br>
+
+<table>
+
+    <tr>
+        <th>IBAN</th>
+        <th>Balance</th>
+        <th>Status</th>
+        <th>Client Type</th>
+        <th>Client Name</th>
+    </tr>
+
+    <tr th:each="acc : ${accounts}">
+
+        <td th:text="${acc.iban}"></td>
+
+        <td th:text="${#numbers.formatDecimal(acc.balance, 1, 2)}"></td>
+
+        <td th:text="${acc.status}"
+            th:style="${acc.status == T(com.bank.bankapp.entity.AccountStatus).ACTIVE
+                ? 'color:green;font-weight:bold'
+                : 'color:red;font-weight:bold'}">
+        </td>
+
+        <td th:text="${acc.client.type}"></td>
+
+        <td th:text="${acc.client.type == T(com.bank.bankapp.entity.ClientType).COMPANY
+            ? acc.client.companyName
+            : acc.client.firstName + ' ' + acc.client.lastName}">
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>

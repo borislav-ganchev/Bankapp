@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Credits</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            background: white;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            padding: 6px 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments :: navbar"></div>
+
+<h1>Credits List</h1>
+
+<a href="/credits/new">Create New Credit</a>
+
+<br><br>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Client</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Term (months)</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="c : ${credits}">
+        <td th:text="${c.id}"></td>
+
+        <td th:text="${c.client.type + ' - ' + (c.client.companyName != null ? c.client.companyName : c.client.firstName + ' ' + c.client.lastName)}"></td>
+        <td th:text="${c.type}"></td>
+
+        <td th:text="${c.amount}"></td>
+
+        <td th:text="${c.termMonths}"></td>
+
+        <!-- ACTIONS COLUMN -->
+        <td>
+            <a th:href="@{'/credits/' + ${c.id} + '/schedule'}">
+                View Schedule
+            </a>
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>

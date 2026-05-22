@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Client</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            background: white;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            padding: 6px 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+
+    <script>
+        function toggleFields() {
+
+            const type = document.getElementById("type").value;
+
+            document.getElementById("individualFields").style.display =
+                (type === "INDIVIDUAL") ? "block" : "none";
+
+            document.getElementById("companyFields").style.display =
+                (type === "COMPANY") ? "block" : "none";
+        }
+    </script>
+</head>
+
+<body onload="toggleFields()">
+
+<div th:replace="fragments :: navbar"></div>
+
+<h1>Add Client</h1>
+
+<form action="/clients/save" method="post" th:object="${client}">
+
+    <!-- TYPE -->
+    Type:
+    <select th:field="*{type}" id="type" onchange="toggleFields()">
+        <option value="INDIVIDUAL">Individual</option>
+        <option value="COMPANY">Company</option>
+    </select>
+
+    <br>
+    <span th:errors="*{type}" style="color:red"></span>
+    <br><br>
+
+    <!-- INDIVIDUAL -->
+    <div id="individualFields">
+
+        First Name:
+        <input type="text" th:field="*{firstName}">
+        <br>
+        <span th:errors="*{firstName}" style="color:red"></span>
+        <br><br>
+
+        Last Name:
+        <input type="text" th:field="*{lastName}">
+        <br>
+        <span th:errors="*{lastName}" style="color:red"></span>
+        <br><br>
+
+        EGN:
+        <input type="text" th:field="*{egn}">
+        <br>
+        <span th:errors="*{egn}" style="color:red"></span>
+        <br><br>
+
+    </div>
+
+    <!-- COMPANY -->
+    <div id="companyFields">
+
+        Company Name:
+        <input type="text" th:field="*{companyName}">
+        <br>
+        <span th:errors="*{companyName}" style="color:red"></span>
+        <br><br>
+
+        Owner First Name:
+        <input type="text" th:field="*{ownerFirstName}">
+        <br>
+        <span th:errors="*{ownerFirstName}" style="color:red"></span>
+        <br><br>
+
+        Owner Last Name:
+        <input type="text" th:field="*{ownerLastName}">
+        <br>
+        <span th:errors="*{ownerLastName}" style="color:red"></span>
+        <br><br>
+
+        EIK:
+        <input type="text" th:field="*{eik}">
+        <br>
+        <span th:errors="*{eik}" style="color:red"></span>
+        <br><br>
+
+    </div>
+
+    <button type="submit">Save</button>
+
+</form>
+
+</body>
+</html>

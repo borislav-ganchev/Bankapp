@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Clients</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+
+        h1 { color: #333; }
+
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            background: white;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="fragments :: navbar"></div>
+
+<h1>Clients List</h1>
+
+<a href="/clients/new">Add New Client</a>
+
+<br><br>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Type</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>EGN</th>
+        <th>Company Name</th>
+        <th>Owner First Name</th>
+        <th>Owner Last Name</th>
+        <th>EIK</th>
+    </tr>
+
+    <tr th:each="client : ${clients}">
+
+        <td th:text="${client.id}"></td>
+        <td th:text="${client.type}"></td>
+
+        <td th:text="${client.firstName}"></td>
+        <td th:text="${client.lastName}"></td>
+        <td th:text="${client.egn}"></td>
+
+        <td th:text="${client.companyName}"></td>
+        <td th:text="${client.ownerFirstName}"></td>
+        <td th:text="${client.ownerLastName}"></td>
+        <td th:text="${client.eik}"></td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>

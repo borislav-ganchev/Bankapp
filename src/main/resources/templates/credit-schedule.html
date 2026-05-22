@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Repayment Schedule</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+
+        h1 { color: #333; }
+
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            background: white;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .summary {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="fragments :: navbar"></div>
+
+<h1>Repayment Plan</h1>
+
+<p>
+    Credit Amount:
+    <span th:text="${#numbers.formatDecimal(credit.amount, 1, 2)}"></span>
+</p>
+
+<table>
+
+    <tr>
+        <th>Month</th>
+        <th>Payment</th>
+        <th>Interest</th>
+        <th>Principal</th>
+        <th>Remaining Balance</th>
+    </tr>
+
+    <tr th:each="r : ${schedule}">
+        <td th:text="${r.month}"></td>
+
+        <td th:text="${#numbers.formatDecimal(r.payment, 1, 2)}"></td>
+        <td th:text="${#numbers.formatDecimal(r.interest, 1, 2)}"></td>
+        <td th:text="${#numbers.formatDecimal(r.principal, 1, 2)}"></td>
+        <td th:text="${#numbers.formatDecimal(r.remainingBalance, 1, 2)}"></td>
+    </tr>
+
+</table>
+
+<br>
+
+<a href="/credits">Back to credits</a>
+
+</body>
+</html>
